@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Planetary Tides</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; font-family: sans-serif; }
+    #view { position: fixed; inset: 0; }
+    #panel {
+      position: fixed; top: 0; right: 0; width: 340px; max-height: 100vh;
+      overflow-y: auto; background: rgba(255, 255, 255, 0.92);
+      padding: 10px; box-sizing: border-box; font-size: 13px;
+    }
+    #panel label { display: block; margin-top: 6px; }
+    #panel input[type=range] { width: 180px; vertical-align: middle; }
+    #panel input[type=number] { width: 80px; }
+    .readout { font-family: monospace; margin: 2px 0 0 0; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="view"></div>
+
+  <aside id="panel">
+    <h3>Controls</h3>
+    <label><input type="checkbox" id="pause"> Pause</label>
+
+    <h4>Moon 1</h4>
+    <label>Tidal Force of Moon 1 (% of real Moon mass)<br>
+      <input type="range" id="tidal-1"> <input type="number" id="tidal-1-num">
+    </label>
+    <label>Orbital Period of Moon 1 (days)<br>
+      <input type="range" id="period-1"> <input type="number" id="period-1-num">
+    </label>
+    <label>Angle of Moon 1 (degrees, counterclockwise)<br>
+      <input type="range" id="angle-1"> <input type="number" id="angle-1-num">
+    </label>
+    <p class="readout">Mass: <span id="mass-1"></span></p>
+    <p class="readout">Distance of Moon 1: <span id="dist-1"></span></p>
+    <p class="readout"><span id="radii-1"></span></p>
+
+    <h4>Moon 2</h4>
+    <label>Tidal Force of Moon 2 (% of real Moon mass)<br>
+      <input type="range" id="tidal-2"> <input type="number" id="tidal-2-num">
+    </label>
+    <label>Orbital Period of Moon 2 (days)<br>
+      <input type="range" id="period-2"> <input type="number" id="period-2-num">
+    </label>
+    <label>Angle of Moon 2 (degrees, counterclockwise)<br>
+      <input type="range" id="angle-2"> <input type="number" id="angle-2-num">
+    </label>
+    <p class="readout">Mass: <span id="mass-2"></span></p>
+    <p class="readout">Distance of Moon 2: <span id="dist-2"></span></p>
+    <p class="readout"><span id="radii-2"></span></p>
+
+    <h4>Planet 1</h4>
+    <label>Rotational Period of Planet 1 (hours)<br>
+      <input type="range" id="rotation"> <input type="number" id="rotation-num">
+    </label>
+
+    <h4>Observer</h4>
+    <label>Longitude (degrees)<br>
+      <input type="range" id="lon"> <input type="number" id="lon-num">
+    </label>
+    <label>Latitude (degrees)<br>
+      <input type="range" id="lat"> <input type="number" id="lat-num">
+    </label>
+
+    <h4>Output</h4>
+    <p class="readout" id="tide">Tide Height at Observer Position: 0.000 m</p>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
