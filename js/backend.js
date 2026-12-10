@@ -84,14 +84,15 @@ export function setMoonPeriodDays(id, days) {
   m.distanceM = distanceFromPeriodDays(days);
 }
 
+// perhaps a smoother way to do this is to instead, offset self moon
+
 export function setMoonAngleDeg(id, deg) {
-	CONFIG.moons[id].initialAngleDeg = deg;
-	for (const moon of CONFIG.moons) { // re-update to sync up all angles; while it might be correctly updating the individual moon, the typical tidal effects one is interested in is the one produced by the angles.
-		getMoon(moon.id).phaseRad = wrap(moon.initialAngleDeg * DEG);
+	let relativeMoon = (id == state.moons.length) ? (getMoon(id - 1)) : (getMoon(id + 1))
+	let subtraction = (id == state.moons.length) ? (1) : (-1) // this is the cleanest way i could write it; this basically makes the moon go *after* previous if it's the last moon, and *before* previous. could get messy in a 3-body system, but who knows.
+	if (relativeMoon != null) {
+		getMoon(id).phaseRad = relativeMoon.phaseRad + (subtraction * wrap(deg * DEG))
 	}
-
-	// for moon in moons; moon.phaseRad = wrap(toRadians(CONFIG.moons[id + 1].initialAngleDeg))
-
+	return
 	// might be worth resetting the orbits
 }
 
