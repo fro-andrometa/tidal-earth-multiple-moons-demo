@@ -1,2 +1,3 @@
 # tidal-earth-multiple-moons-demo
-This was programmed with heavy use of A.I, even if it may not look like it.
+Hosted with GitHub pages.
+To host on your own machine, run it as a "python3 -m http.server", or however other method you would like to use to host index.html files.
