@@ -13,13 +13,13 @@ renderer.setPixelRatio(window.devicePixelRatio);
 container.appendChild(renderer.domElement);
 
 const world = createScene();
-const orbit = createOrbitCamera(renderer.domElement);
+const orbitCamera = createOrbitCamera(renderer.domElement);
 
 function resize() {
   const w = window.innerWidth;
   const h = window.innerHeight;
   renderer.setSize(w, h);
-  orbit.resize(w, h);
+  orbitCamera.resize(w, h);
 }
 window.addEventListener('resize', resize);
 resize();
@@ -36,9 +36,9 @@ function frame(now) {
   const snap = Backend.getSnapshot();
 
   world.sync(snap);
-  orbit.fitToRadius(snap.maxOrbitRadii);
-  orbit.update();
-  renderer.render(world.scene, orbit.camera);
+  orbitCamera.fitToRadius(snap.maxOrbitRadii);
+  orbitCamera.update();
+  renderer.render(world.scene, orbitCamera.camera);
 
   updatePanel(snap);
   requestAnimationFrame(frame);

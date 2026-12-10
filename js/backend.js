@@ -85,7 +85,14 @@ export function setMoonPeriodDays(id, days) {
 }
 
 export function setMoonAngleDeg(id, deg) {
-  getMoon(id).phaseRad = wrap(deg * DEG);
+	CONFIG.moons[id].initialAngleDeg = deg;
+	for (const moon of CONFIG.moons) { // re-update to sync up all angles; while it might be correctly updating the individual moon, the typical tidal effects one is interested in is the one produced by the angles.
+		getMoon(moon.id).phaseRad = wrap(moon.initialAngleDeg * DEG);
+	}
+
+	// for moon in moons; moon.phaseRad = wrap(toRadians(CONFIG.moons[id + 1].initialAngleDeg))
+
+	// might be worth resetting the orbits
 }
 
 export function setRotationPeriodHours(hours) {
