@@ -17,21 +17,25 @@ function circleGeometry(segments) {
 
 export function createScene() {
   const scene = new THREE.Scene();
+  const R = CONFIG.visual.planetRadiusUnits;
 
   // Everything fixed to the planet's body rotates together about +Z.
-  const R = CONFIG.visual.planetRadiusUnits;
+  const spin = new THREE.Group();
+  scene.add(spin);
 
   // Sphere with poles along +Z so the equatorial plane is XY.
   const planetGeo = new THREE.SphereGeometry(R, 64, 48);
   planetGeo.rotateX(Math.PI / 2);
   const tide = createTideShader();
   const planet = new THREE.Mesh(planetGeo, tide.material);
+  spin.add(planet);
 
   // Observer marker (in the body frame).
   const marker = new THREE.Mesh(
     new THREE.SphereGeometry(CONFIG.visual.observerMarkerRadiusRadii, 16, 12),
     new THREE.MeshBasicMaterial({ color: 0xff4040 })
   );
+  spin.add(marker);
 
   // Moons and orbit rings, in the same order as CONFIG.moons.
   const moons = CONFIG.moons.map(() => {
@@ -50,6 +54,7 @@ export function createScene() {
 
   // globeBytes: Uint8Array from computeGlobeField (one gray value per texel).
   function sync(snap, globeBytes) {
+    spin.rotation.z = snap.spinRad;
     updateTideShader(tide, globeBytes);
 
     const n = snap.observerBodyNormal;
