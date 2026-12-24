@@ -157,3 +157,22 @@ export function getSnapshot() {
     tideHeightM
   };
 }
+
+// Read-only description of the current state for the tide calculations.
+export function getTideModel() {
+  return {
+    G: CONFIG.G,
+    g: CONFIG.planet.surfaceGravityMs2,
+    R: state.planet.radiusM,
+    spinRad: state.planet.spinAngleRad,
+    rotationPeriodHours: state.planet.rotationPeriodHours,
+    observerLonDeg: state.observer.longitudeDeg,
+    moons: state.moons.map(m => ({
+      phaseRad: m.phaseRad,
+      periodDays: m.orbitalPeriodDays,
+      distanceM: m.distanceM,
+      massKg: m.massKg
+    }))
+  };
+}
+

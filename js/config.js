@@ -55,6 +55,18 @@ export const CONFIG = {
     fitMargin: 1.15,            // camera framing margin around the largest orbit
     minCameraDistance: 3
   },
+// Time × latitude graph
+  graph: {
+    latRows: 200,        // one row per pixel of canvas height
+    subSamples: 4,       // sub-samples per hour, averaged into each column
+    refreshMs: 250       // recompute interval for the graph
+  },
+
+  // Globe shader lookup texture (η over longitude × latitude, body frame)
+  globeField: {
+    lonCount: 128,
+    latCount: 64
+  },
 
   startPaused: true
 };
